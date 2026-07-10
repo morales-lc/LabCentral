@@ -30,15 +30,20 @@
                 <button class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                     <span class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center fw-semibold" style="width: 36px; height: 36px;">A</span>
                     <span class="d-none d-md-inline text-start">
-                        <span class="d-block fw-medium text-dark lh-1">Administrator</span>
-                        <small class="text-secondary">Admin account</small>
+                        <span class="d-block fw-medium text-dark lh-1">{{ auth()->user()->name ?? 'Administrator' }}</span>
+                        <small class="text-secondary">{{ auth()->user() ? ucfirst(auth()->user()->role) . ' account' : 'Admin account' }}</small>
                     </span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                     <li><a class="dropdown-item" href="#">Profile</a></li>
                     <li><a class="dropdown-item" href="#">Settings</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item text-danger" href="#">Logout</a></li>
+                    <li>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="dropdown-item text-danger">Logout</button>
+                        </form>
+                    </li>
                 </ul>
             </div>
         </div>

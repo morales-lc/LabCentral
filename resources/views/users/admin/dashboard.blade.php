@@ -213,18 +213,18 @@
                 <div class="card-body p-4 pt-3">
                     <div class="row g-3">
                         @foreach ([
-                            'User Management',
-                            'Laboratory Management',
-                            'Inventory Management',
-                            'Reservation Management',
-                            'Activity Logs',
-                            'Notification Management',
-                            'Backup & Maintenance',
+                            ['label' => 'User Management', 'href' => route('admin.users.index')],
+                            ['label' => 'Laboratory Management', 'href' => '#'],
+                            ['label' => 'Inventory Management', 'href' => '#'],
+                            ['label' => 'Reservation Management', 'href' => '#'],
+                            ['label' => 'Activity Logs', 'href' => '#'],
+                            ['label' => 'Notification Management', 'href' => '#'],
+                            ['label' => 'Backup & Maintenance', 'href' => '#'],
                         ] as $module)
                             <div class="col-12">
-                                <a href="#" class="text-decoration-none">
+                                <a href="{{ $module['href'] }}" class="text-decoration-none">
                                     <div class="border rounded-4 p-3 bg-white d-flex justify-content-between align-items-center">
-                                        <div class="fw-semibold text-dark">{{ $module }}</div>
+                                        <div class="fw-semibold text-dark">{{ $module['label'] }}</div>
                                         <span class="badge text-bg-light border text-secondary">Open</span>
                                     </div>
                                 </a>

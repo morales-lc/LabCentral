@@ -96,6 +96,22 @@ body.role-page {
     box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
 }
 
+.admin-form-control {
+    min-height: 46px;
+    border-radius: 0.9rem;
+    border-color: var(--admin-border-color);
+    background: #fbfcfe;
+}
+
+.admin-form-control:focus {
+    border-color: rgba(95, 124, 255, 0.45);
+    box-shadow: 0 0 0 0.15rem rgba(95, 124, 255, 0.08);
+}
+
+.admin-card .table form {
+    display: inline-flex;
+}
+
 .role-navbar {
     top: 0;
     z-index: 1020;

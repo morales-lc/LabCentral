@@ -11,10 +11,13 @@
 
             <div class="d-flex align-items-center gap-3 ms-xl-auto">
                 <div class="text-end">
-                    <div class="fw-semibold text-dark lh-1">@yield('user-name', 'John Doe')</div>
-                    <small class="text-secondary">@yield('user-role', 'Coordinator')</small>
+                    <div class="fw-semibold text-dark lh-1">{{ auth()->user()->name ?? trim($__env->yieldContent('user-name', 'John Doe')) }}</div>
+                    <small class="text-secondary">{{ auth()->user() ? ucfirst(auth()->user()->role) : trim($__env->yieldContent('user-role', 'Coordinator')) }}</small>
                 </div>
-                <button type="button" class="btn btn-outline-secondary btn-sm px-4">Logout</button>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" class="btn btn-outline-secondary btn-sm px-4">Logout</button>
+                </form>
             </div>
         </div>
 

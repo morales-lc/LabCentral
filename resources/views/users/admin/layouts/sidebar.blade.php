@@ -16,8 +16,8 @@
         </div>
 
         <nav class="nav nav-pills flex-column gap-1 p-3">
-            <a class="nav-link active rounded-3 py-2 px-3" href="{{ route('admin.dashboard') }}">Dashboard</a>
-            <a class="nav-link rounded-3 py-2 px-3" href="#">Users</a>
+            <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }} rounded-3 py-2 px-3" href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active' : '' }} rounded-3 py-2 px-3" href="{{ route('admin.users.index') }}">User Management</a>
             <a class="nav-link rounded-3 py-2 px-3" href="#">Laboratory</a>
             <a class="nav-link rounded-3 py-2 px-3" href="#">Requests</a>
             <a class="nav-link rounded-3 py-2 px-3" href="#">Reports</a>
